@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopTrack — Know your store. Grow your store.</title>
+<meta name="description" content="ShopTrack inventory and sales platform for US retail stores. Sample demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--forest:#0a2a1d;--forest2:#123a29;--lime:#c8f542;--lime2:#9fe870;--cream:#f6f2e7;--paper:#fffdf6;--ink:#12211a;--muted:#6c7a6f;--line:#e5ddc9;--amber:#ffb340;--red:#ff6b57;--shadow:0 24px 60px rgba(18,58,41,.13)}
+html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:radial-gradient(1000px 560px at 88% -8%,rgba(200,245,66,.30),transparent 60%),radial-gradient(800px 560px at -12% 28%,rgba(18,58,41,.12),transparent 60%),radial-gradient(600px 400px at 55% 110%,rgba(255,179,64,.12),transparent 60%);pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:0;opacity:.35;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}
+::selection{background:var(--lime);color:var(--forest)}
+:focus-visible{outline:2px solid var(--forest2);outline-offset:3px}
+/* Landing */
+.landing{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:26px 34px 10px}
+.topnav{display:flex;align-items:center;gap:28px;padding:14px 20px;border:1px solid rgba(18,58,41,.12);border-radius:999px;background:rgba(255,253,246,.72);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 14px 40px rgba(18,58,41,.08);position:sticky;top:16px;z-index:50}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk";font-weight:700;font-size:1.32rem;letter-spacing:-.02em}
+.logo-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--lime),var(--lime2));color:var(--forest);display:grid;place-items:center;font-size:1.2rem;box-shadow:0 10px 26px rgba(160,220,60,.45)}
+.logo span{color:#5da32a}
+.topnav nav{display:flex;gap:26px;margin:0 auto;font-weight:500;font-size:.94rem;color:#3d4f43}
+.topnav nav a{position:relative;padding:6px 2px}.topnav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lime);transform:scaleX(0);transition:.25s}.topnav nav a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:.92rem;transition:.25s;position:relative;overflow:hidden}
+.btn-lime{background:var(--forest);color:#f2f7e8}.btn-lime:hover{background:var(--forest2);transform:translateY(-2px);box-shadow:0 16px 34px rgba(10,42,29,.28)}
+.btn-ghost{background:transparent;border:1px solid rgba(18,58,41,.25);color:var(--ink)}.btn-ghost:hover{border-color:var(--forest);transform:translateY(-2px)}
+.btn-bright{background:var(--lime);color:var(--forest)}.btn-bright:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(160,220,60,.45)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 10px 44px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#4c7a35;background:rgba(200,245,66,.28);border:1px solid rgba(120,180,60,.35);padding:8px 15px;border-radius:999px}
+.hero h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(3.4rem,6.4vw,6.2rem);line-height:.94;letter-spacing:-.02em;margin:24px 0 20px}
+.hero h1 em{font-style:italic;color:#5da32a}
+.hero p.lede{font-size:1.16rem;line-height:1.65;color:#43544a;max-width:34rem}
+.hero-ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:30px;margin-top:38px;flex-wrap:wrap}
+.hero-meta div b{font-family:"Space Grotesk";font-size:1.5rem;display:block}
+.hero-meta div span{color:var(--muted);font-size:.84rem}
+.hero-card{position:relative;background:linear-gradient(160deg,var(--forest),#071f14);color:#eef6e6;border-radius:34px;padding:30px;box-shadow:0 40px 90px rgba(10,42,29,.35);overflow:hidden;transform:rotate(1.2deg)}
+.hero-card::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(200,245,66,.35),transparent 65%);right:-160px;top:-160px}
+.hero-card h3{font-family:"Space Grotesk";font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:#a9cfa4;position:relative}
+.hero-card .big{font-family:"Space Grotesk";font-weight:700;font-size:3.6rem;letter-spacing:-.03em;margin:12px 0 4px;position:relative}
+.hero-card .big span{color:var(--lime)}
+.hero-rows{position:relative;display:grid;gap:10px;margin-top:22px}
+.hero-rows div{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px 16px;backdrop-filter:blur(8px);font-size:.92rem}
+.hero-rows b{font-family:"Space Grotesk"}
+.pill{font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.pill-low{background:rgba(255,107,87,.2);color:#ffb3a6}.pill-ok{background:rgba(200,245,66,.2);color:var(--lime)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:15px 0;margin:18px 0 8px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 26s linear infinite;font-family:"Space Grotesk";font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:#5a6d5f}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* App */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:256px 1fr;max-width:1440px;margin:26px auto 0;padding:0 20px 30px;gap:22px;align-items:start}
+.side{position:sticky;top:104px;padding:24px 18px;border-radius:28px;background:linear-gradient(180deg,var(--forest),#071f14);color:#eaf3e6;overflow:hidden;box-shadow:var(--shadow)}
+.side::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(200,245,66,.26),transparent 65%);right:-160px;bottom:-110px;pointer-events:none}
+.shop{margin:6px 0 10px;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.06);backdrop-filter:blur(10px);position:relative;z-index:1}
+.shop small{color:#a9bfa9;letter-spacing:.16em;text-transform:uppercase;font-size:.62rem;font-weight:700}
+.shop h3{font-family:"Space Grotesk";margin:6px 0 2px;font-size:1.06rem}.shop p{color:#b7c8b4;font-size:.83rem}
+.sidenav{margin-top:16px;display:grid;gap:5px;position:relative;z-index:1}
+.sidenav button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:15px;color:#c7d8c4;font-weight:500;font-size:.95rem;background:none;border:0;text-align:left;transition:.25s;width:100%}
+.sidenav button i{font-style:normal;width:22px;text-align:center}
+.sidenav button:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(3px)}
+.sidenav button.on{background:linear-gradient(135deg,var(--lime),#a8e63e);color:var(--forest);font-weight:700;box-shadow:0 12px 28px rgba(200,245,66,.28)}
+.sidenav em{margin-left:auto;background:var(--red);color:#fff;font-style:normal;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:99px}
+.side-foot{margin-top:26px;position:relative;z-index:1;padding:16px;border-radius:20px;background:rgba(200,245,66,.12);border:1px solid rgba(200,245,66,.3)}
+.side-foot b{font-family:"Space Grotesk";display:block;margin-bottom:5px}.side-foot p{color:#c7d8c4;font-size:.83rem;line-height:1.5}
+.side-foot button{margin-top:12px;width:100%}
+main{min-width:0}
+.view{display:none;animation:rise .5s cubic-bezier(.22,1,.36,1)}
+.view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:8px 4px 24px;flex-wrap:wrap}
+.page-head h2{font-family:Fraunces,serif;font-weight:900;font-size:clamp(2.2rem,4vw,3.4rem);letter-spacing:-.02em;line-height:1}
+.page-head h2 em{font-style:italic;color:#5da32a}
+.page-head p{color:var(--muted);margin-top:8px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:rgba(255,253,246,.86);border:1px solid rgba(18,58,41,.09);border-radius:26px;padding:24px;box-shadow:0 14px 38px rgba(18,58,41,.07);backdrop-filter:blur(10px);transition:.3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(18,58,41,.13)}
+.card.dark{background:linear-gradient(150deg,var(--forest),#071f14);color:#eef6e6}
+.card small{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.card.dark small{color:#a9cfa4}
+.stat{font-family:"Space Grotesk";font-weight:700;font-size:2.5rem;letter-spacing:-.03em;margin:9px 0 4px}
+.card.dark .stat span{color:var(--lime)}
+.delta{font-size:.84rem;font-weight:600}.up{color:#4c9a2a}.down{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:16px}
+.card h3{font-family:"Space Grotesk";font-size:1.08rem;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:.87rem;margin-bottom:16px}
+canvas.chart{width:100%;height:250px;display:block}
+.alert{display:flex;gap:13px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:center}
+.alert:last-child{border:0}.alert .dot{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(255,179,64,.18);font-size:1.05rem}
+.alert b{display:block;font-size:.94rem}.alert span{color:var(--muted);font-size:.83rem}
+.alert .pill{margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th{text-align:left;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:12px 10px;border-bottom:1px solid var(--line)}
+td{padding:15px 10px;border-bottom:1px solid #efe8d6;vertical-align:middle}
+tr:last-child td{border:0}tbody tr{transition:.2s}tbody tr:hover{background:rgba(200,245,66,.09)}
+.prod{display:flex;gap:12px;align-items:center}.thumb{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:1.2rem;background:linear-gradient(140deg,#eef6d8,#dcecc0)}
+.prod b{display:block}.prod span{color:var(--muted);font-size:.82rem}
+.stockbar{height:7px;width:110px;background:#ece4cf;border-radius:99px;overflow:hidden;margin-top:6px}
+.stockbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7fc93e,var(--lime));transition:width .7s cubic-bezier(.22,1,.36,1)}
+.stockbar i.low{background:linear-gradient(90deg,var(--red),var(--amber))}
+.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
+.qty button{border:0;background:none;font-size:1.05rem;font-weight:700;color:var(--forest2);width:22px;height:26px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:13px 19px}
+.search input{border:0;outline:0;flex:1;font-size:.95rem;background:none}
+select.input,.field input,.field select{width:100%;border:1px solid var(--line);border-radius:15px;padding:13px 15px;font-size:.95rem;background:#fff;outline:none}
+select.input{width:auto;border-radius:999px;padding:13px 18px}
+.chiprow{display:flex;gap:9px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 17px;font-weight:600;font-size:.87rem;transition:.2s}
+.chip.on{background:var(--forest);color:#f2f7e8;border-color:var(--forest)}
+.empty{text-align:center;padding:52px 20px;color:var(--muted)}
+.empty .big{font-size:2.6rem;margin-bottom:10px}.empty b{font-family:"Space Grotesk";color:var(--ink);display:block;font-size:1.1rem;margin-bottom:5px}
+.custgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.avatar{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;color:var(--forest);background:linear-gradient(140deg,var(--lime),#e6f7b8)}
+footer{position:relative;z-index:1;max-width:1440px;margin:10px auto 0;padding:34px;text-align:center;color:var(--muted);font-size:.88rem}
+footer b{font-family:"Space Grotesk";color:var(--ink)}
+/* Modal / toast */
+.backdrop{position:fixed;inset:0;z-index:90;background:rgba(10,42,29,.45);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}
+.backdrop.open{display:flex}
+.modal{background:var(--paper);border-radius:30px;max-width:480px;width:100%;padding:36px;box-shadow:0 40px 100px rgba(10,42,29,.35);animation:rise .4s cubic-bezier(.22,1,.36,1);max-height:92dvh;overflow-y:auto}
+.modal h3{font-family:Fraunces,serif;font-weight:900;font-size:2rem;margin-bottom:8px}.modal h3 em{font-style:italic;color:#5da32a}
+.modal p{color:var(--muted);line-height:1.6;font-size:.95rem}
+.field{margin-top:16px}.field label{display:block;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.modal-actions{display:flex;gap:11px;margin-top:26px}.modal-actions .btn{flex:1;justify-content:center}
+.soon-hero{height:130px;border-radius:22px;margin:-8px -8px 24px;background:linear-gradient(140deg,var(--forest),#1d5c3d 60%,#7fc93e);display:grid;place-items:center;color:var(--lime);font-family:Fraunces,serif;font-style:italic;font-size:1.7rem}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);z-index:120;background:var(--forest);color:#f2f7e8;padding:15px 26px;border-radius:999px;font-weight:600;font-size:.92rem;box-shadow:0 22px 50px rgba(10,42,29,.35);transition:.4s cubic-bezier(.22,1,.36,1);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}.toast b{color:var(--lime)}
+.hamb{display:none}
+@media(max-width:1080px){.bento{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.custgrid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}}
+@media(max-width:820px){
+ .landing{padding:16px 16px 4px}.topnav nav{display:none}.topnav .btn-ghost{display:none}
+ .app{grid-template-columns:1fr;padding:0 14px 24px}
+ .side{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:80;border-radius:0 28px 28px 0;transform:translateX(-106%);transition:.4s cubic-bezier(.22,1,.36,1);overflow-y:auto}
+ .side.open{transform:none;box-shadow:30px 0 80px rgba(10,42,29,.4)}
+ .hamb{display:inline-flex}
+ .bento{grid-template-columns:1fr 1fr}.custgrid{grid-template-columns:1fr}
+ .tablewrap{overflow-x:auto}table{min-width:640px}
+ .hero{padding:40px 2px 30px}.hero-card{transform:none}
+}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.stat{font-size:2.1rem}.hero-meta{gap:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="landing">
+  <header class="topnav">
+    <button class="btn btn-ghost hamb" id="hamb" aria-label="Menu" style="padding:11px 16px">☰</button>
+    <a class="logo" href="#"><span class="logo-mark">▦</span>Shop<span>Track</span></a>
+    <nav><a href="#app">Dashboard</a><a href="#app" data-go="products">Products</a><a href="#app" data-go="sales">Sales</a><a href="#app" data-go="reports">Reports</a></nav>
+    <button class="btn btn-ghost" data-soon="account">Sign in</button>
+    <button class="btn btn-lime" data-go="sales">Record a sale →</button>
+  </header>
+  <section class="hero">
+    <div>
+      <span class="eyebrow">● Inventory · Sales · Customers</span>
+      <h1>Know your store.<br><em>Grow</em> your store.</h1>
+      <p class="lede">ShopTrack keeps stock, sales, and customers in one calm dashboard — so a US retail team always knows what is selling, what is running low, and what to reorder.</p>
+      <div class="hero-ctas"><button class="btn btn-bright" data-go="dashboard">Open dashboard</button><button class="btn btn-ghost" data-soon="billing">See plans — coming soon</button></div>
+      <div class="hero-meta">
+        <div><b id="metaProducts">—</b><span>products tracked</span></div>
+        <div><b id="metaSales">—</b><span>sample sales logged</span></div>
+        <div><b id="metaLow">—</b><span>low-stock alerts</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>BrightMart · Austin, TX — today</h3>
+      <div class="big" id="heroRevenue">$0<span>.</span></div>
+      <p style="color:#b7c8b4;position:relative">Sample revenue today · 8.25% TX sales tax tracked separately</p>
+      <div class="hero-rows" id="heroRows"></div>
+    </div>
+  </section>
+  <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+</div>
+
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <div class="shop"><small>Sample store</small><h3>BrightMart</h3><p>Austin, Texas · Grocery &amp; goods</p></div>
+    <nav class="sidenav" id="sidenav">
+      <button data-view="dashboard" class="on"><i>▦</i>Dashboard</button>
+      <button data-view="products"><i>◫</i>Products<em id="lowBadge" hidden>0</em></button>
+      <button data-view="sales"><i>↗</i>Sales</button>
+      <button data-view="customers"><i>◎</i>Customers</button>
+      <button data-view="reports"><i>◔</i>Reports</button>
+      <button data-view="settings"><i>⚙</i>Settings</button>
+    </nav>
+    <div class="side-foot"><b>Accounts coming soon</b><p>Team sign-in, roles, and billing are on the way. Your demo data stays in this browser.</p><button class="btn btn-bright" data-soon="account">Notify me</button></div>
+  </aside>
+  <main>
+    <section class="view on" id="view-dashboard"></section>
+    <section class="view" id="view-products"></section>
+    <section class="view" id="view-sales"></section>
+    <section class="view" id="view-customers"></section>
+    <section class="view" id="view-reports"></section>
+    <section class="view" id="view-settings"></section>
+  </main>
+</div>
+<footer><b>ShopTrack</b> · Concept platform by Raji Ayatullah · All store data shown is sample demo data saved locally in your browser.</footer>
+
+<div class="backdrop" id="backdrop"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const TAX=0.0825;
+const SEED={
+ products:[
+  {id:"p1",name:"Organic Coffee Beans 12oz",cat:"Grocery",price:14.99,cost:8.40,stock:42,par:24,icon:"☕"},
+  {id:"p2",name:"Oat Milk 64oz",cat:"Grocery",price:5.49,cost:3.10,stock:9,par:30,icon:"🥛"},
+  {id:"p3",name:"Protein Bars — 12 pack",cat:"Snacks",price:19.99,cost:11.25,stock:31,par:18,icon:"🍫"},
+  {id:"p4",name:"Sparkling Water — 8 pack",cat:"Beverages",price:7.99,cost:4.20,stock:56,par:36,icon:"💧"},
+  {id:"p5",name:"Cold Brew Concentrate",cat:"Beverages",price:11.49,cost:6.30,stock:7,par:20,icon:"🧋"},
+  {id:"p6",name:"Almond Butter 16oz",cat:"Grocery",price:9.99,cost:5.80,stock:24,par:16,icon:"🥜"},
+  {id:"p7",name:"Trail Mix 1lb",cat:"Snacks",price:8.79,cost:4.65,stock:38,par:20,icon:"🥨"},
+  {id:"p8",name:"Reusable Tote Bag",cat:"Goods",price:12.00,cost:4.90,stock:64,par:25,icon:"👜"},
+  {id:"p9",name:"Ceramic Mug — Sage",cat:"Goods",price:16.50,cost:7.75,stock:5,par:15,icon:"🍵"},
+  {id:"p10",name:"Honey — Raw Wildflower",cat:"Grocery",price:10.99,cost:6.10,stock:19,par:14,icon:"🍯"},
+  {id:"p11",name:"Granola — Maple Pecan",cat:"Snacks",price:7.49,cost:3.95,stock:27,par:18,icon:"🌾"},
+  {id:"p12",name:"Iced Tea — Peach 6 pack",cat:"Beverages",price:9.29,cost:5.05,stock:13,par:24,icon:"🍑"}
+ ],
+ customers:[
+  {id:"c1",name:"Maya Johnson",email:"maya.j@example.com",city:"Austin, TX",orders:14,spent:486.20},
+  {id:"c2",name:"Daniel Brooks",email:"d.brooks@example.com",city:"Round Rock, TX",orders:9,spent:312.75},
+  {id:"c3",name:"Sofia Ramirez",email:"sofia.r@example.com",city:"Austin, TX",orders:21,spent:894.10},
+  {id:"c4",name:"Ethan Cole",email:"ethan.c@example.com",city:"Cedar Park, TX",orders:6,spent:178.40},
+  {id:"c5",name:"Priya Nair",email:"priya.n@example.com",city:"Austin, TX",orders:17,spent:642.85},
+  {id:"c6",name:"Lucas Meyer",email:"lucas.m@example.com",city:"Pflugerville, TX",orders:4,spent:121.30}
+ ],
+ sales:[]
+};
+// seed a week of sample sales deterministically
+(function(){const base=[[0,6],[1,14],[2,5],[3,11],[4,4],[5,7],[6,9],[7,3],[9,5],[10,8],[11,6]];
+ for(let d=6;d>=0;d--){base.forEach(([pi,q],i)=>{const p=SEED.products[pi];const qty=Math.max(1,Math.round(q*(0.7+((d*7+i)%5)*0.18)));
+  SEED.sales.push({id:"s"+d+"-"+i,productId:p.id,name:p.name,qty,price:p.price,total:+(p.price*qty).toFixed(2),daysAgo:d,customer:SEED.customers[(d+i)%6].name});});}})();
+let DB;
+try{DB=JSON.parse(localStorage.getItem("shoptrack-usa-v1"))||structuredClone(SEED)}catch(e){DB=structuredClone(SEED)}
+const save=()=>{try{localStorage.setItem("shoptrack-usa-v1",JSON.stringify(DB))}catch(e){}};
+const byId=id=>DB.products.find(p=>p.id===id);
+const lowList=()=>DB.products.filter(p=>p.stock<p.par);
+const revDays=n=>DB.sales.filter(s=>s.daysAgo<n).reduce((a,s)=>a+s.total,0);
+let toastTimer;
+function toast(html){const t=$("#toast");t.innerHTML=html;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3000)}
+function openModal(html){$("#modal").innerHTML=html;$("#backdrop").classList.add("open")}
+function closeModal(){$("#backdrop").classList.remove("open")}
+$("#backdrop").addEventListener("click",e=>{if(e.target.id==="backdrop")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+function chart(canvas,series,labels){
+ const dpr=devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
+ canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext("2d");c.scale(dpr,dpr);
+ const max=Math.max(...series)*1.15,pad=34,cw=w-pad*1.4,ch=h-52;
+ const X=i=>pad+i*(cw/(series.length-1||1)),Y=v=>18+ch-(v/max)*ch;
+ let t=0;const start=performance.now();
+ (function frame(now){t=Math.min(1,(now-start)/900);c.clearRect(0,0,w,h);
+  c.strokeStyle="rgba(18,58,41,.09)";c.fillStyle="#8a978c";c.font="11px Inter";
+  for(let g=0;g<4;g++){const y=18+ch*g/3;c.beginPath();c.moveTo(pad,y);c.lineTo(w-14,y);c.stroke();
+   c.fillText("$"+Math.round(max*(1-g/3)),2,y+4)}
+  const pts=series.map((v,i)=>[X(i),Y(v*t)]);
+  const grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,"rgba(200,245,66,.55)");grad.addColorStop(1,"rgba(200,245,66,0)");
+  c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+  c.lineTo(X(series.length-1),18+ch);c.lineTo(pad,18+ch);c.closePath();c.fillStyle=grad;c.fill();
+  c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+  c.strokeStyle="#4c9a2a";c.lineWidth=3;c.lineJoin="round";c.stroke();
+  pts.forEach(([x,y])=>{c.beginPath();c.arc(x,y,4.5,0,7);c.fillStyle="#fffdf6";c.fill();c.strokeStyle="#4c9a2a";c.lineWidth=2.5;c.stroke()});
+  c.fillStyle="#8a978c";labels.forEach((l,i)=>c.fillText(l,X(i)-12,h-12));
+  if(t<1)requestAnimationFrame(frame)})(start);
+}
+const dayLabels=()=>{const d=[];for(let i=6;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);
+ d.push(i===0?"Today":dt.toLocaleDateString("en-US",{weekday:"short"}))}return d};
+const dailyRev=()=>{const a=[0,0,0,0,0,0,0];DB.sales.forEach(s=>{if(s.daysAgo<7)a[6-s.daysAgo]+=s.total});return a};
+
+function renderChrome(){
+ const low=lowList().length;
+ $("#metaProducts").textContent=DB.products.length;
+ $("#metaSales").textContent=DB.sales.length;
+ $("#metaLow").textContent=low;
+ const b=$("#lowBadge");b.hidden=!low;b.textContent=low;
+ $("#heroRevenue").innerHTML=money(revDays(1)).replace(/\.\d+$/,"")+"<span>.</span>";
+ $("#heroRows").innerHTML=lowList().slice(0,3).map(p=>
+  `<div><span>${p.icon} ${p.name}</span><span class="pill pill-low">${p.stock} left</span></div>`).join("")
+  ||`<div><span>All stocked up</span><span class="pill pill-ok">Healthy</span></div>`;
+ const words=["Inventory that thinks ahead","Low-stock alerts","Sales in seconds","Austin · Texas","Sample demo data","Accounts coming soon"];
+ $("#marquee").innerHTML=[...words,...words].map(w=>`<span>✳ ${w}</span>`).join("");
+}
+function head(title,em,sub,actions=""){return `<div class="page-head"><div><h2>${title} <em>${em}</em></h2><p>${sub}</p></div><div style="display:flex;gap:11px;flex-wrap:wrap">${actions}</div></div>`}
+
+function renderDashboard(){
+ const today=revDays(1),week=revDays(7),orders=DB.sales.filter(s=>s.daysAgo<7).length;
+ const invValue=DB.products.reduce((a,p)=>a+p.cost*p.stock,0);
+ $("#view-dashboard").innerHTML=head("Good morning,","store is moving.","BrightMart · Austin, TX · "+new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" · sample data",
+  `<button class="btn btn-ghost" data-go="products">View products</button><button class="btn btn-bright" data-go="sales">+ Record sale</button>`)+`
+ <div class="bento">
+  <div class="card dark"><small>Revenue today</small><div class="stat">${money(today).replace(/\.\d+$/,"")}<span>.</span></div><div class="delta up">▲ sample day in progress</div></div>
+  <div class="card"><small>Revenue · 7 days</small><div class="stat">${money(week).replace(/\.\d+$/,"")}</div><div class="delta">incl. ${money(week*TAX/(1+TAX))} est. sales tax</div></div>
+  <div class="card"><small>Sales · 7 days</small><div class="stat">${orders}</div><div class="delta">avg ${money(week/Math.max(orders,1))} per sale</div></div>
+  <div class="card"><small>Inventory value</small><div class="stat">${money(invValue).replace(/\.\d+$/,"")}</div><div class="delta ${lowList().length?"down":"up"}">${lowList().length} products below par</div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h3>Sales this week</h3><p class="sub">Daily revenue · sample data · USD</p><canvas class="chart" id="dashChart"></canvas></div>
+  <div class="card"><h3>Running low</h3><p class="sub">Below par level — reorder soon</p>
+   ${lowList().length?lowList().map(p=>`<div class="alert"><div class="dot">${p.icon}</div><div><b>${p.name}</b><span>${p.stock} in stock · par ${p.par}</span></div><span class="pill pill-low">Reorder</span></div>`).join("")
+   :`<div class="empty"><div class="big">🌿</div><b>All stocked up</b>Nothing below par right now.</div>`}
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Recent sales</h3><p class="sub">Latest sample transactions</p>
+  <div class="tablewrap"><table><thead><tr><th>Product</th><th>Customer</th><th>Qty</th><th>When</th><th style="text-align:right">Total</th></tr></thead>
+  <tbody>${[...DB.sales].sort((a,b)=>a.daysAgo-b.daysAgo).slice(0,6).map(s=>`<tr><td><b>${s.name}</b></td><td>${s.customer}</td><td>${s.qty}</td><td>${s.daysAgo===0?"Today":s.daysAgo+"d ago"}</td><td style="text-align:right"><b>${money(s.total)}</b></td></tr>`).join("")}</tbody></table></div></div>`;
+ if(current==="dashboard")requestAnimationFrame(()=>chart($("#dashChart"),dailyRev(),dayLabels()));
+}
+
+let prodFilter="All",prodQuery="";
+function renderProducts(){
+ const cats=["All",...new Set(DB.products.map(p=>p.cat))];
+ const list=DB.products.filter(p=>(prodFilter==="All"||p.cat===prodFilter)&&p.name.toLowerCase().includes(prodQuery));
+ $("#view-products").innerHTML=head("Products,","under control.",DB.products.length+" products · "+lowList().length+" below par · sample data",
+  `<button class="btn btn-bright" id="addProductBtn">+ Add product</button>`)+`
+ <div class="toolbar"><label class="search">⌕<input id="prodSearch" placeholder="Search products…" value="${prodQuery}"></label>
+ <div class="chiprow">${cats.map(c=>`<button class="chip ${c===prodFilter?"on":""}" data-cat="${c}">${c}</button>`).join("")}</div></div>
+ <div class="card"><div class="tablewrap"><table><thead><tr><th>Product</th><th>Price</th><th>Margin</th><th>Stock</th><th>Adjust</th><th>Status</th></tr></thead><tbody>
+ ${list.length?list.map(p=>{const pct=Math.min(100,p.stock/(p.par*2)*100);const low=p.stock<p.par;
+  return `<tr><td><div class="prod"><div class="thumb">${p.icon}</div><div><b>${p.name}</b><span>${p.cat}</span></div></div></td>
+  <td><b>${money(p.price)}</b></td><td>${Math.round((p.price-p.cost)/p.price*100)}%</td>
+  <td><b data-stock="${p.id}">${p.stock}</b> units<div class="stockbar"><i class="${low?"low":""}" style="width:${pct}%"></i></div></td>
+  <td><span class="qty"><button data-adj="-1" data-id="${p.id}" aria-label="Decrease">−</button>${p.stock}<button data-adj="1" data-id="${p.id}" aria-label="Increase">+</button></span></td>
+  <td><span class="pill ${low?"pill-low":"pill-ok"}">${low?"Low stock":"In stock"}</span></td></tr>`}).join("")
+ :`<tr><td colspan="6"><div class="empty"><div class="big">🔍</div><b>No products found</b>Try a different search or category.</div></td></tr>`}
+ </tbody></table></div></div>`;
+ $("#prodSearch").addEventListener("input",e=>{prodQuery=e.target.value.toLowerCase();const v=e.target.value;renderProducts();const i=$("#prodSearch");i.focus();i.setSelectionRange(v.length,v.length)});
+ $$("[data-cat]").forEach(b=>b.onclick=()=>{prodFilter=b.dataset.cat;renderProducts()});
+ $$("[data-adj]").forEach(b=>b.onclick=()=>{const p=byId(b.dataset.id);p.stock=Math.max(0,p.stock+ +b.dataset.adj);save();renderAll("products");
+  toast(`<b>${p.name}</b> stock now ${p.stock}`)});
+ $("#addProductBtn").onclick=()=>{
+  openModal(`<h3>Add a <em>product</em></h3><p>It appears in inventory instantly and can be sold right away.</p>
+  <div class="field"><label>Name</label><input id="npName" placeholder="e.g. Greek Yogurt 32oz"></div>
+  <div class="field"><label>Category</label><select id="npCat"><option>Grocery</option><option>Beverages</option><option>Snacks</option><option>Goods</option></select></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+   <div class="field"><label>Price ($)</label><input id="npPrice" type="number" min="0" step="0.01" placeholder="6.99"></div>
+   <div class="field"><label>Stock</label><input id="npStock" type="number" min="0" step="1" placeholder="24"></div></div>
+  <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-bright" id="npSave">Add product</button></div>`);
+  $("#npSave").onclick=()=>{const name=$("#npName").value.trim(),price=parseFloat($("#npPrice").value),stock=parseInt($("#npStock").value);
+   if(!name||!(price>0)||!(stock>=0)){toast("Add a <b>name, price and stock</b> first");return}
+   DB.products.unshift({id:"p"+Date.now(),name,cat:$("#npCat").value,price,cost:+(price*0.55).toFixed(2),stock,par:Math.max(5,Math.round(stock/2)),icon:"🛒"});
+   save();closeModal();renderAll("products");toast(`<b>${name}</b> added to inventory`)};
+ };
+}
+
+function renderSales(){
+ const today=DB.sales.filter(s=>s.daysAgo===0);
+ $("#view-sales").innerHTML=head("Sales,","in seconds.","Record a sale — stock, stats, and charts update instantly",
+  `<button class="btn btn-bright" id="recordBtn">+ Record sale</button>`)+`
+ <div class="bento" style="grid-template-columns:repeat(3,1fr)">
+  <div class="card dark"><small>Today</small><div class="stat">${money(revDays(1)).replace(/\.\d+$/,"")}<span>.</span></div><div class="delta">${today.length} sample sales</div></div>
+  <div class="card"><small>Est. sales tax today</small><div class="stat">${money(revDays(1)*TAX/(1+TAX))}</div><div class="delta">8.25% Austin, TX</div></div>
+  <div class="card"><small>This week</small><div class="stat">${money(revDays(7)).replace(/\.\d+$/,"")}</div><div class="delta">${DB.sales.filter(s=>s.daysAgo<7).length} sales</div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Transaction history</h3><p class="sub">Newest first · sample data</p>
+ <div class="tablewrap"><table><thead><tr><th>Product</th><th>Customer</th><th>Qty</th><th>Unit</th><th>When</th><th style="text-align:right">Total</th></tr></thead><tbody>
+ ${[...DB.sales].sort((a,b)=>a.daysAgo-b.daysAgo).slice(0,14).map(s=>`<tr><td><b>${s.name}</b></td><td>${s.customer}</td><td>${s.qty}</td><td>${money(s.price)}</td><td>${s.daysAgo===0?"Today":s.daysAgo+"d ago"}</td><td style="text-align:right"><b>${money(s.total)}</b></td></tr>`).join("")}
+ </tbody></table></div></div>`;
+ $("#recordBtn").onclick=()=>{
+  openModal(`<h3>Record a <em>sale</em></h3><p>Stock deducts automatically. Totals include 8.25% TX sales tax estimate.</p>
+  <div class="field"><label>Product</label><select id="rsProduct">${DB.products.map(p=>`<option value="${p.id}">${p.icon} ${p.name} — ${money(p.price)} (${p.stock} in stock)</option>`).join("")}</select></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+   <div class="field"><label>Quantity</label><input id="rsQty" type="number" min="1" value="1"></div>
+   <div class="field"><label>Customer</label><select id="rsCustomer">${DB.customers.map(c=>`<option>${c.name}</option>`).join("")}<option>Walk-in guest</option></select></div></div>
+  <p id="rsTotal" style="margin-top:18px;font-family:'Space Grotesk';font-size:1.25rem;color:var(--ink)"></p>
+  <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-bright" id="rsSave">Complete sale</button></div>`);
+  const upd=()=>{const p=byId($("#rsProduct").value),q=Math.max(1,parseInt($("#rsQty").value)||1);
+   $("#rsTotal").innerHTML=`Total <b>${money(p.price*q)}</b> <span style="color:var(--muted);font-size:.85rem">incl. ${money(p.price*q*TAX/(1+TAX))} tax</span>`};
+  $("#rsProduct").onchange=upd;$("#rsQty").oninput=upd;upd();
+  $("#rsSave").onclick=()=>{const p=byId($("#rsProduct").value),q=Math.max(1,parseInt($("#rsQty").value)||1);
+   if(q>p.stock){toast(`Only <b>${p.stock} in stock</b> for ${p.name}`);return}
+   p.stock-=q;const total=+(p.price*q).toFixed(2);
+   DB.sales.unshift({id:"s"+Date.now(),productId:p.id,name:p.name,qty:q,price:p.price,total,daysAgo:0,customer:$("#rsCustomer").value});
+   const cust=DB.customers.find(c=>c.name===$("#rsCustomer").value);if(cust){cust.orders++;cust.spent=+(cust.spent+total).toFixed(2)}
+   save();closeModal();renderAll("sales");toast(`Sale recorded — <b>${money(total)}</b> · ${p.name} now ${p.stock} in stock`)};
+ };
+}
+
+function renderCustomers(){
+ $("#view-customers").innerHTML=head("Customers,","remembered.",DB.customers.length+" sample customers · Austin area",
+  `<button class="btn btn-bright" id="addCustBtn">+ Add customer</button>`)+`
+ <div class="custgrid">${DB.customers.map(c=>`<div class="card">
+  <div style="display:flex;gap:14px;align-items:center"><div class="avatar">${c.name.split(" ").map(w=>w[0]).join("")}</div>
+  <div><b style="font-family:'Space Grotesk'">${c.name}</b><div style="color:var(--muted);font-size:.85rem">${c.email}</div></div></div>
+  <div style="display:flex;gap:26px;margin-top:20px"><div><small>Orders</small><div class="stat" style="font-size:1.7rem">${c.orders}</div></div>
+  <div><small>Lifetime</small><div class="stat" style="font-size:1.7rem">${money(c.spent).replace(/\.\d+$/,"")}</div></div>
+  <div><small>City</small><div style="font-weight:600;margin-top:12px">${c.city}</div></div></div></div>`).join("")}</div>`;
+ $("#addCustBtn").onclick=()=>{
+  openModal(`<h3>Add a <em>customer</em></h3><p>Saved locally in this demo.</p>
+  <div class="field"><label>Name</label><input id="ncName" placeholder="Jordan Lee"></div>
+  <div class="field"><label>Email</label><input id="ncEmail" type="email" placeholder="jordan@example.com"></div>
+  <div class="field"><label>City</label><input id="ncCity" placeholder="Austin, TX"></div>
+  <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-bright" id="ncSave">Add customer</button></div>`);
+  $("#ncSave").onclick=()=>{const name=$("#ncName").value.trim(),email=$("#ncEmail").value.trim();
+   if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Add a <b>name and valid email</b>");return}
+   DB.customers.unshift({id:"c"+Date.now(),name,email,city:$("#ncCity").value.trim()||"Austin, TX",orders:0,spent:0});
+   save();closeModal();renderAll("customers");toast(`<b>${name}</b> added`)};
+ };
+}
+
+function renderReports(){
+ const cats={};DB.sales.forEach(s=>{const p=byId(s.productId);const c=p?p.cat:"Other";cats[c]=(cats[c]||0)+s.total});
+ const top=[...DB.products].map(p=>({p,rev:DB.sales.filter(s=>s.productId===p.id).reduce((a,s)=>a+s.total,0)})).sort((a,b)=>b.rev-a.rev).slice(0,5);
+ $("#view-reports").innerHTML=head("Reports,","clear as day.","Last 7 days · sample data · USD")+`
+ <div class="grid2" style="margin-top:0">
+  <div class="card"><h3>Revenue by day</h3><p class="sub">Daily totals</p><canvas class="chart" id="repChart"></canvas></div>
+  <div class="card"><h3>Revenue by category</h3><p class="sub">Where the money comes from</p>
+   ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>{const pct=v/Math.max(...Object.values(cats))*100;
+    return `<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between"><b>${c}</b><span>${money(v)}</span></div>
+    <div class="stockbar" style="width:100%;height:10px;margin-top:8px"><i style="width:${pct}%"></i></div></div>`}).join("")}
+  </div></div>
+ <div class="card" style="margin-top:16px"><h3>Top products</h3><p class="sub">By sample revenue</p>
+ <div class="tablewrap"><table><thead><tr><th>Product</th><th>Category</th><th>Stock</th><th style="text-align:right">Revenue</th></tr></thead><tbody>
+ ${top.map(({p,rev})=>`<tr><td><div class="prod"><div class="thumb">${p.icon}</div><b>${p.name}</b></div></td><td>${p.cat}</td><td>${p.stock}</td><td style="text-align:right"><b>${money(rev)}</b></td></tr>`).join("")}
+ </tbody></table></div></div>`;
+ if(current==="reports")requestAnimationFrame(()=>chart($("#repChart"),dailyRev(),dayLabels()));
+}
+
+function renderSettings(){
+ $("#view-settings").innerHTML=head("Settings,","simple.","Demo preferences · data lives in your browser")+`
+ <div class="grid2" style="margin-top:0">
+  <div class="card"><h3>Store profile</h3><p class="sub">Sample store details</p>
+   <div class="field"><label>Store name</label><input value="BrightMart" readonly></div>
+   <div class="field"><label>Location</label><input value="Austin, Texas, USA" readonly></div>
+   <div class="field"><label>Sales tax rate</label><input value="8.25% (TX)" readonly></div>
+   <div class="field"><label>Currency</label><input value="USD ($)" readonly></div></div>
+  <div class="card"><h3>Demo data</h3><p class="sub">Everything here is sample data stored locally. No real store, customers, or payments.</p>
+   <button class="btn btn-ghost" id="resetBtn" style="margin-top:8px">Reset sample data</button>
+   <button class="btn btn-bright" data-soon="billing" style="margin-top:8px">Billing — coming soon</button>
+   <button class="btn btn-ghost" data-soon="account" style="margin-top:8px">Team accounts — coming soon</button></div>
+ </div>`;
+ $("#resetBtn").onclick=()=>{DB=structuredClone(SEED);save();renderAll("settings");toast("Sample data <b>reset</b>")};
+ bindSoon();
+}
+
+function soonModal(kind){
+ openModal(`<div class="soon-hero">almost ready.</div>
+ <h3>${kind==="billing"?"Billing":"Accounts"} <em>coming soon</em></h3>
+ <p>${kind==="billing"?"Plans, checkout, and receipts are on the way. The demo stays free while we build.":"Team sign-in, roles, and multi-store access are on the way. Your demo data stays in this browser."}</p>
+ <div class="field"><label>Email for first access</label><input id="soonEmail" type="email" placeholder="you@store.com"></div>
+ <p id="soonNote" style="margin-top:10px;font-size:.85rem">First access, product news, nothing else.</p>
+ <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">Keep exploring</button><button class="btn btn-bright" id="soonNotify">Notify me</button></div>`);
+ $("#soonNotify").onclick=()=>{const em=$("#soonEmail").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("#soonNote").textContent="Enter a valid email and we will keep your place.";return}
+  try{localStorage.setItem("shoptrack-first-access",em)}catch(e){}
+  $("#soonNote").textContent="You are on the list — first access coming to "+em+".";
+  toast("<b>First access saved.</b> We will write when it opens.")};
+}
+function bindSoon(){$$("[data-soon]").forEach(b=>b.onclick=()=>soonModal(b.dataset.soon))}
+let current="dashboard";
+function renderAll(view){
+ current=view||current;
+ $$(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+current));
+ renderChrome();renderDashboard();renderProducts();renderSales();renderCustomers();renderReports();renderSettings();
+ $$(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+current));
+ $$("#sidenav button").forEach(b=>b.classList.toggle("on",b.dataset.view===current));
+ bindSoon();
+ $$("[data-go]").forEach(b=>b.onclick=()=>{renderAll(b.dataset.go);$("#app").scrollIntoView({behavior:"smooth"})});
+}
+$$("#sidenav button").forEach(b=>b.onclick=()=>{renderAll(b.dataset.view);$("#side").classList.remove("open")});
+$("#hamb").onclick=()=>$("#side").classList.toggle("open");
+renderAll("dashboard");
+</script></body></html>
